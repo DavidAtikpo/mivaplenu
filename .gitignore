@@ -1,0 +1,10 @@
+.env
+backend/target/
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.pub-cache/
+*.iml
+.idea/
+.vscode/

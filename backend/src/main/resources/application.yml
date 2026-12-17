@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: mivaplenu
+  datasource:
+    url: jdbc:postgresql://localhost:5433/mivaplenu
+    username: mivaplenu
+    password: mivaplenu
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+  jackson:
+    default-property-inclusion: non_empty
+
+server:
+  port: 8080
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-change-me-please-32bytes-min}
+    access-minutes: 30
+    refresh-days: 14
+  admin:
+    email: ${ADMIN_EMAIL:admin@mivaplenu.local}
+    phone: ${ADMIN_PHONE:+22800000000}
+    password: ${ADMIN_PASSWORD:ChangeMe-Dev-2026}
+    first-name: ${ADMIN_FIRST_NAME:Admin}
+    last-name: ${ADMIN_LAST_NAME:Mivaplenu}

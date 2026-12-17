@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: mivaplenu
+      POSTGRES_USER: mivaplenu
+      POSTGRES_PASSWORD: mivaplenu
+    ports:
+      - "5433:5432"
+    volumes:
+      - mivaplenu_pg:/var/lib/postgresql/data
+      - ./docker/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mivaplenu -d mivaplenu"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mivaplenu_pg:
